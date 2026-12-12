@@ -1,0 +1,6 @@
+stage,seconds,docs_per_second
+1 ingest,31.75,
+2 clean,0.13,5929.3
+2 profile,0.31,
+3a regex detection,0.07,11080.0
+full pipeline,32.36,24.7

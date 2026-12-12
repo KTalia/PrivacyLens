@@ -1,0 +1,16 @@
+# PrivacyLens configuration – change values here, not in the code.
+seed: 42
+
+dataset:
+  name: ai4privacy/pii-masking-200k
+  language: en          # keep English rows only
+  sample_size: 800      # brief: 500–1,000 rows
+  dev_size: 50          # development set for tuning; the rest is the test set
+
+paths:
+  data_dir: data        # gitignored (intermediate data)
+  outputs_dir: outputs  # committed (metric tables, charts, spans)
+
+ner:
+  model: dslim/bert-base-NER
+  threshold: 0.7        # to be tuned on the dev set (0.5 / 0.7 / 0.9)
