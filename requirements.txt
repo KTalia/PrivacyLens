@@ -1,0 +1,10 @@
+transformers
+torch
+datasets
+sentence-transformers
+pandas
+pyarrow
+scikit-learn
+matplotlib
+pyyaml
+faker
