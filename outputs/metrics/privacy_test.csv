@@ -1,3 +1,3 @@
 system,match,precision,recall,f1,doc_leak_rate,predicted_spans,gold_spans
-Regex baseline,type-agnostic,0.907,0.416,0.571,0.685,610,1328
-Regex baseline,type-aware,0.687,0.316,0.432,0.755,610,1328
+Regex baseline,type-agnostic,0.912,0.392,0.549,0.7,571,1328
+Regex baseline,type-aware,0.876,0.377,0.527,0.713,571,1328

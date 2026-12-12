@@ -1,6 +1,6 @@
 pii_type,gold_items,Regex baseline
-ID,30,0.8
-LOCATION,22,0.045
+ID,30,0.767
+LOCATION,22,0.0
 PERSON,19,0.0
 DATE,8,0.75
 EMAIL,7,1.0

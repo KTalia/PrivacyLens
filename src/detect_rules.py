@@ -20,6 +20,8 @@ PATTERNS = [
     ("iban", "ID", re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\b")),
     ("credit_card", "ID", re.compile(r"\b(?:\d{4}[ -]?){3}\d{4}\b|\b\d{4}[ -]?\d{6}[ -]?\d{5}\b")),
     ("ssn", "ID", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
+    ("account_number", "ID", re.compile(r"\b\d{8}\b")),
+    ("imei_like", "ID", re.compile(r"\b\d{2}-\d{6}-\d{6}\b")),
     ("date_numeric", "DATE", re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})\b|\b\d{4}-\d{2}-\d{2}\b")),
     ("date_text", "DATE", re.compile(
         rf"\b\d{{1,2}}(?:st|nd|rd|th)? {MONTHS},? \d{{4}}\b|\b{MONTHS} \d{{1,2}}(?:st|nd|rd|th)?,? \d{{4}}\b")),
@@ -32,7 +34,7 @@ PRIORITY = {"EMAIL": 0, "ID": 1, "DATE": 2, "PHONE": 3}
 
 def _looks_like_phone(value):
     digits = sum(c.isdigit() for c in value)
-    return 7 <= digits <= 15
+    return 10 <= digits <= 13
 
 
 def regex_spans(text):
