@@ -1,0 +1,22 @@
+# Fresh-sample check: v2 on 800 documents that share no rows with the original sample.
+seed: 42
+
+dataset:
+  name: ai4privacy/pii-masking-200k
+  language: en
+  sample_size: 800
+  dev_size: 50
+  fresh_sample: true
+  fresh_seed: 2026      # any number other than 42
+
+paths:
+  data_dir: data/fresh            # inside data/, so it stays gitignored
+  outputs_dir: outputs_fresh      # separate folder, the main outputs are not touched
+
+ner:
+  model: dslim/bert-base-NER
+  threshold: 0.5
+
+utility:
+  classifier: distilbert/distilbert-base-uncased-finetuned-sst-2-english
+  embedder: sentence-transformers/all-MiniLM-L6-v2

@@ -1,0 +1,12 @@
+stage,seconds,docs_per_second
+1 ingest,3.54,
+2 clean,0.07,11492.5
+2 profile,0.1,
+3a regex detection,0.08,9896.5
+3b HF NER,7.98,100.3
+3c combine,0.0,557530.1
+5 utility clf (Regex baseline),3.55,211.4
+5 similarity (Regex baseline),1.78,422.1
+5 utility clf (Regex + NER),3.41,219.7
+5 similarity (Regex + NER),1.54,487.8
+full pipeline,22.11,36.2
