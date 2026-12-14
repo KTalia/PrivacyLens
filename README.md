@@ -1,8 +1,7 @@
 # PrivacyLens
 
 An NLP pipeline that detects and anonymises personal data (PII) in text, and measures
-what is lost. Term project for the Natural Language Processing course, International
-Balkan University (Assoc. Prof. Ervin Domazet).
+what is lost. Term project for the Natural Language Processing course
 
 **Pipeline:** Ingest → Clean → Detect (regex · Hugging Face NER · combined) → Anonymise → Evaluate → Store & Report
 
