@@ -9,6 +9,9 @@ Type-aware scores additionally require the labels to match.
 """
 import pandas as pd
 
+# Types a detector may mask but that are outside the gold labels
+# (passwords, usernames). They are left out of the scores.
+NOT_SCORED = {"SECRET"}
 
 def _overlaps(a, b):
     return a[0] < b[1] and b[0] < a[1]
@@ -51,7 +54,7 @@ def evaluate_systems(docs, systems, split="test"):
     gold = [g for g, m in zip(docs["gold_spans"], mask) if m]
     rows, per_type = [], {}
     for name, preds in systems.items():
-        preds = [p for p, m in zip(preds, mask) if m]
+        preds = [[s for s in p if s[2] not in NOT_SCORED] for p, m in zip(preds, mask) if m]
         rows.append({"system": name, "match": "type-agnostic", **privacy_scores(gold, preds)})
         rows.append({"system": name, "match": "type-aware", **privacy_scores(gold, preds, typed=True)})
         per_type[name], counts = recall_per_type(gold, preds)

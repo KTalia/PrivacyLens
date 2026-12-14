@@ -47,6 +47,34 @@ def test_cleaning_keeps_spans_aligned():
     assert clean[s:e] == "Ana"
 
 
+def test_version_number_is_not_ip():
+    assert labels("Chrome/36.0.862.0 Safari") == []
+
+def test_new_id_formats():
+    found = labels("MAC 46:86:ea:1a:b8:93 and 0xc6af0451c0fe92ccf9dba08c0abfbab1ac452dbc")
+    assert ("46:86:ea:1a:b8:93", "ID") in found
+    assert ("0xc6af0451c0fe92ccf9dba08c0abfbab1ac452dbc", "ID") in found
+
+def test_gps_and_suite():
+    assert ("[-51.5089,107.7115]", "LOCATION") in labels("at [-51.5089,107.7115] or")
+    assert ("Suite 709", "LOCATION") in labels("meet at Suite 709.")
+
+
+def test_iso_timestamp():
+    assert labels("from 2019-05-01T13:29:50.831Z.") == [("2019-05-01T13:29:50.831Z", "DATE")]
+
+def test_password_is_secret():
+    assert labels("change your password w9aT524Z5ONB now") == [("w9aT524Z5ONB", "SECRET")]
+
+
+def test_ordinary_word_after_password_is_kept():
+    assert labels("The documents are password protected.") == []
+
+
+def test_random_token_without_keyword():
+    assert labels("please change your current W4TkFsSuYahj now") == [("W4TkFsSuYahj", "SECRET")]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
