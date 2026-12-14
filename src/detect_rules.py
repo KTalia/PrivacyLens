@@ -21,7 +21,7 @@ PATTERNS = [
     ("credit_card", "ID", re.compile(r"\b(?:\d{4}[ -]?){3}\d{4}\b|\b\d{4}[ -]?\d{6}[ -]?\d{5}\b")),
     ("ssn", "ID", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
     ("account_number", "ID", re.compile(r"\b\d{8}\b")),
-    ("imei_like", "ID", re.compile(r"\b\d{2}-\d{6}-\d{6}\b")),
+    ("imei_like", "ID", re.compile(r"\b\d{2}-\d{6}-\d{6}(?:-\d)?\b")),
     ("date_numeric", "DATE", re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})\b|\b\d{4}-\d{2}-\d{2}\b")),
     ("date_text", "DATE", re.compile(
         rf"\b\d{{1,2}}(?:st|nd|rd|th)? {MONTHS},? \d{{4}}\b|\b{MONTHS} \d{{1,2}}(?:st|nd|rd|th)?,? \d{{4}}\b")),
