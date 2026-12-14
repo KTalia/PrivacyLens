@@ -23,6 +23,7 @@ from src.combine import combine
 from src.detect_rules import detect_rules
 from src.evaluate import evaluate_systems
 from src.ingest import ingest
+from src.utility import classification_agreement, semantic_similarity
 
 
 TIMINGS = []
@@ -83,7 +84,18 @@ def main():
         table_a, table_b = evaluate_systems(docs, systems, split=split)
         table_a.to_csv(f"{out_dir}/metrics/privacy_{split}.csv", index=False)
         table_b.to_csv(f"{out_dir}/metrics/recall_per_type_{split}.csv")
-    # TODO: utility metrics (classification agreement, cosine similarity)
+    # 5b. Utility (brief 7.2) – test set, regex baseline vs combined system
+    test = docs[docs["split"] == "test"]
+    rows = []
+    for name, col in (("Regex baseline", "anonymised_rules"),
+                      ("Regex + NER", "anonymised_combined")):
+        agree = timed(f"5 utility clf ({name})", classification_agreement,
+                      test["text"], test[col], cfg["utility"]["classifier"], n_docs=len(test))
+        sim = timed(f"5 similarity ({name})", semantic_similarity,
+                    test["text"], test[col], cfg["utility"]["embedder"], n_docs=len(test))
+        rows.append({"system": name, "classification_agreement": agree,
+                     "mean_cosine_similarity": sim})
+    pd.DataFrame(rows).to_csv(f"{out_dir}/metrics/utility_test.csv", index=False)
 
     # 6. Store
     store_cols = ["doc_id", "split", "text", "anonymised_rules", "anonymised_combined"]
@@ -106,6 +118,10 @@ def main():
 
     print("\nPrivacy results (dev set):")
     print(pd.read_csv(f"{out_dir}/metrics/privacy_dev.csv").to_string(index=False))
+
+    print("\nUtility results (test set):")
+    print(pd.read_csv(f"{out_dir}/metrics/utility_test.csv").to_string(index=False))
+
     print(f"\nDone in {total:.1f}s. Outputs are in '{out_dir}/'.")
 
 
