@@ -1,0 +1,10 @@
+measure,value
+documents,800
+dev documents,50
+test documents,750
+tokens,28142
+types (vocabulary size),5992
+avg tokens per document,35.2
+avg characters per document,171.2
+gold PII items,1422
+documents changed by cleaning,15
