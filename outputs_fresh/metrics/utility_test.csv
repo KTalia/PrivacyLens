@@ -1,3 +1,0 @@
-system,classification_agreement,mean_cosine_similarity
-Regex baseline,0.961,0.926
-Regex + NER,0.936,0.829

@@ -80,13 +80,7 @@ def ingest(cfg):
     lang = ds_cfg["language"].lower()
     raw = raw[raw["language"].astype(str).str.lower().str.startswith(lang)]
 
-    sample = raw.sample(n=ds_cfg["sample_size"], random_state=cfg["seed"])
-    if ds_cfg.get("fresh_sample"):
-        # A new sample that shares no rows with the original one,
-        # to check v2 on documents that no one has looked at.
-        rest = raw.drop(sample.index)
-        sample = rest.sample(n=ds_cfg["sample_size"], random_state=ds_cfg["fresh_seed"])
-    sample = sample.reset_index(drop=True)
+    sample = raw.sample(n=ds_cfg["sample_size"], random_state=cfg["seed"]).reset_index(drop=True)
     return build_documents(sample, cfg)
 
 

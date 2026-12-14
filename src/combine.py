@@ -15,7 +15,7 @@ def resolve_overlaps(spans, priority=None):
 
 
 COMBINED_PRIORITY = {"EMAIL": 0, "ID": 1, "DATE": 2, "PHONE": 3,
-                     "PERSON": 4, "ORG": 5, "LOCATION": 6, "SECRET": 7}
+                     "PERSON": 4, "ORG": 5, "LOCATION": 6}
 
 
 def combine(rule_lists, ner_lists):

@@ -1,8 +1,0 @@
-pii_type,gold_items,Regex baseline,HF NER,Regex + NER
-ID,40,1.0,0.0,1.0
-PERSON,19,0.0,0.895,0.895
-LOCATION,18,0.389,0.556,0.889
-DATE,8,0.875,0.0,0.875
-EMAIL,5,1.0,0.4,1.0
-ORG,3,0.0,1.0,1.0
-PHONE,2,1.0,0.0,1.0

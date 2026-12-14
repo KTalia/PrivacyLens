@@ -1,7 +1,0 @@
-system,match,precision,recall,f1,doc_leak_rate,predicted_spans,gold_spans
-Regex baseline,type-agnostic,0.949,0.593,0.73,0.572,861,1378
-Regex baseline,type-aware,0.928,0.58,0.714,0.579,861,1378
-HF NER,type-agnostic,0.714,0.406,0.518,0.76,871,1378
-HF NER,type-aware,0.556,0.343,0.424,0.805,871,1378
-Regex + NER,type-agnostic,0.826,0.948,0.883,0.089,1633,1378
-Regex + NER,type-aware,0.779,0.911,0.84,0.147,1633,1378
