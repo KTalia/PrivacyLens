@@ -18,6 +18,7 @@ import yaml
 
 from src.anonymise import anonymise
 from src.clean import clean, profile
+from src.detect_ner import detect_ner
 from src.detect_rules import detect_rules
 from src.evaluate import evaluate_systems
 from src.ingest import ingest
@@ -61,14 +62,17 @@ def main():
 
     # 3a. Rule-based detection
     docs["spans_rules"] = timed("3a regex detection", detect_rules, docs, n_docs=n)
-    # 3b. TODO: Hugging Face NER   -> docs["spans_ner"]
+    # 3b. Hugging Face NER
+    docs["spans_ner"] = timed("3b HF NER", detect_ner, docs,
+                              cfg["ner"]["model"], cfg["ner"]["threshold"], n_docs=n)
     # 3c. TODO: combined system     -> docs["spans_combined"]
 
     # 4. Anonymise (currently with the regex system; switch to combined later)
     docs["anonymised_rules"] = [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_rules"])]
 
     # 5. Evaluate – dev set while developing; the test set gives the final numbers
-    systems = {"Regex baseline": docs["spans_rules"]}
+    systems = {"Regex baseline": docs["spans_rules"],
+               "HF NER": docs["spans_ner"]}
     for split in ("dev", "test"):
         table_a, table_b = evaluate_systems(docs, systems, split=split)
         table_a.to_csv(f"{out_dir}/metrics/privacy_{split}.csv", index=False)
@@ -78,8 +82,8 @@ def main():
     # 6. Store
     store_cols = ["doc_id", "split", "text", "anonymised_rules"]
     docs[store_cols].to_csv(f"{out_dir}/anonymised.csv", index=False)
-    spans = docs[["doc_id", "split", "gold_spans", "spans_rules"]].copy()
-    for col in ("gold_spans", "spans_rules"):
+    spans = docs[["doc_id", "split", "gold_spans", "spans_rules", "spans_ner"]].copy()
+    for col in ("gold_spans", "spans_rules", "spans_ner"):
         spans[col] = spans[col].map(json.dumps)
     spans.to_csv(f"{out_dir}/spans.csv", index=False)
 
