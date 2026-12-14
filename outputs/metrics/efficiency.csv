@@ -1,8 +1,8 @@
 stage,seconds,docs_per_second
-1 ingest,3.69,
-2 clean,0.08,10585.9
-2 profile,0.11,
-3a regex detection,0.05,17453.4
-3b HF NER,8.36,95.7
-3c combine,0.0,652635.0
-full pipeline,12.33,64.9
+1 ingest,4.04,
+2 clean,0.07,11383.8
+2 profile,0.1,
+3a regex detection,0.04,18604.3
+3b HF NER,8.68,92.2
+3c combine,0.0,636031.2
+full pipeline,12.99,61.6

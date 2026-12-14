@@ -98,6 +98,12 @@ def main():
                     "docs_per_second": round(n / total, 1)})
     pd.DataFrame(TIMINGS).to_csv(f"{out_dir}/metrics/efficiency.csv", index=False)
 
+    # Keep a log of every run, so threshold experiments aren't overwritten
+    #log = pd.read_csv(f"{out_dir}/metrics/privacy_dev.csv")
+    #log.insert(0, "threshold", cfg["ner"]["threshold"])
+    #log_path = f"{out_dir}/metrics/threshold_tuning_dev.csv"
+    #log.to_csv(log_path, mode="a", header=not os.path.exists(log_path), index=False)
+
     print("\nPrivacy results (dev set):")
     print(pd.read_csv(f"{out_dir}/metrics/privacy_dev.csv").to_string(index=False))
     print(f"\nDone in {total:.1f}s. Outputs are in '{out_dir}/'.")

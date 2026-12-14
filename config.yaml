@@ -13,4 +13,4 @@ paths:
 
 ner:
   model: dslim/bert-base-NER
-  threshold: 0.7        # to be tuned on the dev set (0.5 / 0.7 / 0.9)
+  threshold: 0.5        # to be tuned on the dev set (0.5 / 0.7 / 0.9)
