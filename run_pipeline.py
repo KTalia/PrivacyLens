@@ -71,8 +71,9 @@ def main():
     docs["spans_combined"] = timed("3c combine", combine,
                                    docs["spans_rules"], docs["spans_ner"], n_docs=n)
 
-    # 4. Anonymise (currently with the regex system; switch to combined later)
+    # 4. Anonymise – regex only (baseline) and the combined system (final)
     docs["anonymised_rules"] = [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_rules"])]
+    docs["anonymised_combined"] = [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_combined"])]
 
     # 5. Evaluate – dev set while developing; the test set gives the final numbers
     systems = {"Regex baseline": docs["spans_rules"],
@@ -85,7 +86,7 @@ def main():
     # TODO: utility metrics (classification agreement, cosine similarity)
 
     # 6. Store
-    store_cols = ["doc_id", "split", "text", "anonymised_rules"]
+    store_cols = ["doc_id", "split", "text", "anonymised_rules", "anonymised_combined"]
     docs[store_cols].to_csv(f"{out_dir}/anonymised.csv", index=False)
     spans = docs[["doc_id", "split", "gold_spans", "spans_rules", "spans_ner", "spans_combined"]].copy()
     for col in ("gold_spans", "spans_rules", "spans_ner", "spans_combined"):
