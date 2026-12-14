@@ -12,3 +12,13 @@ def resolve_overlaps(spans, priority=None):
         if all(s[1] <= k[0] or s[0] >= k[1] for k in kept):
             kept.append(s)
     return sorted(kept)
+
+
+COMBINED_PRIORITY = {"EMAIL": 0, "ID": 1, "DATE": 2, "PHONE": 3,
+                     "PERSON": 4, "ORG": 5, "LOCATION": 6}
+
+
+def combine(rule_lists, ner_lists):
+    """Stage 3c – merge regex and NER spans per document."""
+    return [[list(s) for s in resolve_overlaps(r + n, COMBINED_PRIORITY)]
+            for r, n in zip(rule_lists, ner_lists)]
