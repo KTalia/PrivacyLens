@@ -80,8 +80,8 @@ def main():
           f"{stats['partial_overlaps']} partial")
 
     # 4. Anonymise – regex only (baseline) and the combined system (final)
-    docs["anonymised_rules"] = [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_rules"])]
-    docs["anonymised_combined"] = [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_combined"])]
+    docs["anonymised_rules"] = timed("4 anonymise (regex)", lambda: [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_rules"])], n_docs=n)
+    docs["anonymised_combined"] = timed("4 anonymise (combined)", lambda: [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_combined"])], n_docs=n)
 
     # 5. Evaluate – dev set while developing; the test set gives the final numbers
     systems = {"Regex baseline": docs["spans_rules"],
