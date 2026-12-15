@@ -4,7 +4,6 @@
     python run_pipeline.py --config other.yaml
 
 Stages: Ingest -> Clean -> Detect -> Anonymise -> Evaluate -> Store & Report
-(Stages marked TODO are added as the project progresses.)
 """
 import argparse
 import json
@@ -17,12 +16,12 @@ import pandas as pd
 import yaml
 
 from src.anonymise import anonymise
-from src.clean import clean, profile
+from src.clean import clean, profile, save_cleaning_report
 from src.detect_ner import detect_ner
 from src.combine import combine
 from src.detect_rules import detect_rules
 from src.evaluate import evaluate_systems
-from src.ingest import ingest
+from src.ingest import ingest, save_documents
 from src.utility import classification_agreement, semantic_similarity
 
 
@@ -59,9 +58,11 @@ def main():
     docs = timed("1 ingest", ingest, cfg)
     n = len(docs)
     # 2. Clean & profile
+    raw_docs = docs
     docs = timed("2 clean", clean, docs, n_docs=n)
     timed("2 profile", profile, docs, out_dir)
-    docs.to_json(f"{data_dir}/documents.jsonl", orient="records", lines=True, force_ascii=False)
+    save_cleaning_report(raw_docs, docs, out_dir)
+    save_documents(docs, cfg)
 
     # 3a. Rule-based detection
     docs["spans_rules"] = timed("3a regex detection", detect_rules, docs, n_docs=n)

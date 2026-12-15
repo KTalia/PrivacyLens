@@ -6,9 +6,11 @@ project's seven placeholder types and splits the sample into dev and test sets.
 
 Output: a DataFrame with columns doc_id, text, gold_spans, split
 where gold_spans is a list of [start, end, type] (character offsets).
+The table is stored in data/documents.jsonl (one document per line).
 """
 import ast
 import json
+import os
 
 import pandas as pd
 
@@ -96,3 +98,13 @@ def build_documents(sample, cfg):
     dev_ids = docs.sample(n=cfg["dataset"]["dev_size"], random_state=cfg["seed"])["doc_id"]
     docs["split"] = docs["doc_id"].isin(set(dev_ids)).map({True: "dev", False: "test"})
     return docs
+
+
+def save_documents(docs, cfg):
+    """Store the document table in data/ as JSONL (one document per line).
+    JSONL is used instead of Parquet because each gold span mixes numbers and
+    text ([start, end, type]), which Parquet cannot store in one column."""
+    os.makedirs(cfg["paths"]["data_dir"], exist_ok=True)
+    path = f"{cfg['paths']['data_dir']}/documents.jsonl"
+    docs.to_json(path, orient="records", lines=True, force_ascii=False)
+    return path

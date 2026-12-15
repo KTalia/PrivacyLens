@@ -1,10 +1,11 @@
-transformers
-torch
-datasets
-sentence-transformers
-pandas
-pyarrow
-scikit-learn
-matplotlib
-pyyaml
-faker
+transformers==5.27.1
+#--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+datasets==5.2.0
+sentence-transformers==6.3.0
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pyyaml==6.0.4
+faker==40.69.0
