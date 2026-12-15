@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from src.combine import combine
+from src.detect_combined import combine
 from src.detect_ner import detect_ner
 from src.evaluate import evaluate_systems
 

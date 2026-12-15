@@ -6,7 +6,7 @@ Tune the patterns on the DEV set only.
 """
 import re
 
-from src.combine import resolve_overlaps
+from src.detect_combined import resolve_overlaps
 
 MONTHS = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
           r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")

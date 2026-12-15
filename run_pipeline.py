@@ -18,7 +18,7 @@ import yaml
 from src.anonymise import anonymise
 from src.clean import clean, profile, save_cleaning_report
 from src.detect_ner import detect_ner
-from src.combine import combine
+from src.detect_combined import combine, overlap_stats
 from src.detect_rules import detect_rules
 from src.evaluate import evaluate_systems
 from src.ingest import ingest, save_documents
@@ -66,7 +66,7 @@ def main():
 
     # 3a. Rule-based detection
     docs["spans_rules"] = timed("3a regex detection", detect_rules, docs, n_docs=n)
-     # 3b (tuning). Threshold experiment – dev set only; the final threshold is set in config.yaml
+    # 3b (tuning). Threshold experiment – dev set only; the final threshold is set in config.yaml
     timed("3b threshold tuning", threshold_experiment, docs, docs["spans_rules"],
           cfg["ner"]["model"], cfg["ner"]["thresholds_to_test"], out_dir)
     docs["spans_ner"] = timed("3b HF NER", detect_ner, docs,
@@ -74,6 +74,10 @@ def main():
     # 3c. Combined system (regex + NER)
     docs["spans_combined"] = timed("3c combine", combine,
                                    docs["spans_rules"], docs["spans_ner"], n_docs=n)
+    stats = overlap_stats(docs["spans_rules"], docs["spans_ner"])
+    pd.DataFrame([stats]).to_csv(f"{out_dir}/metrics/overlaps.csv", index=False)
+    print(f"  3c overlaps: {stats['overlapping_pairs']} overlapping pairs, "
+          f"{stats['partial_overlaps']} partial")
 
     # 4. Anonymise – regex only (baseline) and the combined system (final)
     docs["anonymised_rules"] = [anonymise(t, s) for t, s in zip(docs["text"], docs["spans_rules"])]
