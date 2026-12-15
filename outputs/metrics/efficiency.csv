@@ -1,12 +1,13 @@
 stage,seconds,docs_per_second
-1 ingest,4.21,
-2 clean,0.04,22262.9
-2 profile,0.37,
-3a regex detection,0.08,10240.1
-3b HF NER,10.26,78.0
-3c combine,0.0,482712.8
-5 utility clf (Regex baseline),4.36,171.9
-5 similarity (Regex baseline),1.69,442.7
-5 utility clf (Regex + NER),4.42,169.7
-5 similarity (Regex + NER),1.73,433.3
-full pipeline,27.32,29.3
+1 ingest,3.88,
+2 clean,0.03,24708.2
+2 profile,0.14,
+3a regex detection,0.05,16676.5
+3b threshold tuning,8.96,
+3b HF NER,5.03,159.0
+3c combine,0.0,570898.5
+5 utility clf (Regex baseline),3.98,188.2
+5 similarity (Regex baseline),2.04,368.3
+5 utility clf (Regex + NER),3.88,193.3
+5 similarity (Regex + NER),1.6,468.0
+full pipeline,29.69,26.9

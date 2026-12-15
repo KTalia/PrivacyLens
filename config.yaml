@@ -13,7 +13,8 @@ paths:
 
 ner:
   model: dslim/bert-base-NER
-  threshold: 0.5        # chosen on the dev set from 0.5 / 0.7 / 0.9 (see outputs/metrics/threshold_tuning_dev.csv)
+  threshold: 0.3         # final choice, made on the dev set (see outputs/metrics/threshold_tuning_dev.csv)
+  thresholds_to_test: [0.3, 0.5, 0.7, 0.9]  # threshold experiment, dev set only
 
 utility:
   classifier: distilbert/distilbert-base-uncased-finetuned-sst-2-english

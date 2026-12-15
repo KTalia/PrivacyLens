@@ -23,7 +23,7 @@ from src.detect_rules import detect_rules
 from src.evaluate import evaluate_systems
 from src.ingest import ingest, save_documents
 from src.utility import classification_agreement, semantic_similarity
-
+from src.tune_threshold import threshold_experiment
 
 TIMINGS = []
 
@@ -66,7 +66,9 @@ def main():
 
     # 3a. Rule-based detection
     docs["spans_rules"] = timed("3a regex detection", detect_rules, docs, n_docs=n)
-    # 3b. Hugging Face NER
+     # 3b (tuning). Threshold experiment – dev set only; the final threshold is set in config.yaml
+    timed("3b threshold tuning", threshold_experiment, docs, docs["spans_rules"],
+          cfg["ner"]["model"], cfg["ner"]["thresholds_to_test"], out_dir)
     docs["spans_ner"] = timed("3b HF NER", detect_ner, docs,
                               cfg["ner"]["model"], cfg["ner"]["threshold"], n_docs=n)
     # 3c. Combined system (regex + NER)
@@ -110,12 +112,6 @@ def main():
     TIMINGS.append({"stage": "full pipeline", "seconds": round(total, 2),
                     "docs_per_second": round(n / total, 1)})
     pd.DataFrame(TIMINGS).to_csv(f"{out_dir}/metrics/efficiency.csv", index=False)
-
-    # Keep a log of every run, so threshold experiments aren't overwritten
-    #log = pd.read_csv(f"{out_dir}/metrics/privacy_dev.csv")
-    #log.insert(0, "threshold", cfg["ner"]["threshold"])
-    #log_path = f"{out_dir}/metrics/threshold_tuning_dev.csv"
-    #log.to_csv(log_path, mode="a", header=not os.path.exists(log_path), index=False)
 
     print("\nPrivacy results (dev set):")
     print(pd.read_csv(f"{out_dir}/metrics/privacy_dev.csv").to_string(index=False))
